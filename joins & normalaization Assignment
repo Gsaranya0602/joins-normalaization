@@ -1,0 +1,102 @@
+1. What is Normalization? Explain the concept
+
+Normalization :
+Normalization is a database design technique used to organize data to reduce redundancy 
+and improve data integrity using tables and keys.
+  
+Objective Of Nomalaization:
+* Eliminate duplicate data
+* Ensure data consistency and accuracy
+* Improve database structure
+* Avoid anomalies (Insert, Update, Delete problems)
+
+Types Of Normal Forms:
+1. First Normal Form (1NF)
+* No repeating groups
+* Atomic (single) values only
+ Example:
+Name ="jhon david"(wrong )
+Store in separate rows(right)
+Table Example:
+user_id  first_name      last_name
+   1      jhon              david
+
+2. Second Normal Form (2NF)
+* Must be in 1NF
+* No partial dependency (all columns depend on full primary key)
+
+3. Third Normal Form (3NF)
+* Must be in 2NF
+* No transitive dependency 
+* non-key depends only on primary key
+
+EXAMPLE:
+employee table:
+emp_id  name   job_code
+1       jhon    j01
+2       david    j02
+
+jop table:
+jop_code   Jop_name
+j01          HR
+j02          develpoer
+
+2.Explain about different joins available in SQL with its Syntax.
+
+JOINS:
+Joins are used to combine data from multiple tables based on a related column.
+
+ 1. INNER JOIN:
+Returns only matching records from both tables
+
+SYNTEX:
+SELECT columns_name
+FROM table1
+INNER JOIN table2
+ON table1.column_id = table2.column_id;
+
+2. LEFT JOIN : 
+Returns all records from left table and matching from right
+
+SELECT columns_name
+FROM table1
+LEFT JOIN table2
+ON table1.column_id = table2.column_id;
+ Non-matching --> NULL (right side)
+
+3. RIGHT JOIN :
+Returns all records from right table and matching from left
+
+SELECT columns_name
+FROM table1
+RIGHT JOIN table2
+ON table1.column_id = table2.column_id;
+
+ Non-matching --> NULL (left side)
+
+4. FULL JOIN :
+Returns all records from both tables
+
+SELECT columns_name
+FROM table1
+LEFT JOIN table2
+ON table1.column_id = table2.column_id;
+UNION
+SELECT columns_name
+FROM table1
+RIGHT JOIN table2
+ON table1.column_id = table2.column_id;
+
+5. CROSS JOIN:  
+ Returns all possible combinations (Cartesian product)
+
+SELECT columns_name
+FROM table1
+CROSS JOIN table2;
+
+6. SELF JOIN:
+ A table joined with itself
+
+SELECT A.column_name, B.column_name
+FROM table A,table B
+WHERE A.Emp_id = B.manager_id;
